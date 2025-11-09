@@ -1,0 +1,41 @@
+// Source code is decompiled from a .class file using FernFlower decompiler (from Intellij IDEA).
+package db;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+
+public class DBConnection {
+   private static final String URL = "jdbc:mysql://localhost:3306/studentdb";
+   private static final String USERNAME = "root";
+   private static final String PASSWORD = "yourpassword";
+
+   public DBConnection() {
+   }
+
+   public static Connection getConnection() {
+      Connection var0 = null;
+
+      try {
+         Class.forName("com.mysql.cj.jdbc.Driver");
+         var0 = DriverManager.getConnection("jdbc:mysql://localhost:3306/studentdb", "root", "yourpassword");
+      } catch (ClassNotFoundException var2) {
+         System.err.println("MySQL JDBC Driver not found: " + var2.getMessage());
+      } catch (SQLException var3) {
+         System.err.println("Database connection failed: " + var3.getMessage());
+      }
+
+      return var0;
+   }
+
+   public static void closeConnection(Connection var0) {
+      if (var0 != null) {
+         try {
+            var0.close();
+         } catch (SQLException var2) {
+            System.err.println("Error closing connection: " + var2.getMessage());
+         }
+      }
+
+   }
+}
